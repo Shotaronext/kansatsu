@@ -19,6 +19,7 @@ const posts = defineCollection({
     loop: z.string().optional(), // 10秒ループの名前（{loop}_av1.mp4 / _hevc.mp4）
     post: z.string().optional(), // 本編の名前（{post}_av1.mp4 / _hevc.mp4）
     still: z.string().optional(), // 静止画ファイル名
+    subs: z.string().optional(), // 字幕の名前（public/subs/{subs}_{lang}.vtt）
     images: z.array(z.string()).optional(),
     len: z.string().optional(),
     moving: z.boolean().optional(), // 移動・POV（サムネは静止画）

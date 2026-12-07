@@ -21,6 +21,7 @@ const src = d.post ?? d.loop;
         <video class="hero-v" id="p-video" muted loop autoplay playsinline poster={still}>
           <source src={`/img/${src}_av1.mp4`} type={AV1} />
           <source src={`/img/${src}_hevc.mp4`} type={HEVC} />
+          {d.subs && <track kind="subtitles" src={`/subs/${d.subs}_${lang}.vtt`} srclang={lang} label={lang.toUpperCase()} default />}
         </video>
       ) : (
         <img class="hero" src={still} alt={d.title} />
