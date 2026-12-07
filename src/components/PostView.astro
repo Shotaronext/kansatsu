@@ -47,6 +47,10 @@ const src = d.post ?? d.loop;
   </main>
   <script is:inline>
   (function(){
+    // 音量は最初から半分（iPhone は本体の音量が優先されるので効かない）
+    document.querySelectorAll('.hero-v').forEach(function(el){ el.volume=0.5; });
+  })();
+  (function(){
     // 「音を出す」は音のオン／オフだけ。再生位置は戻さない
     var v=document.getElementById('p-video'), sb=document.getElementById('p-sound'); if(!v||!sb) return;
     sb.addEventListener('click',function(){
