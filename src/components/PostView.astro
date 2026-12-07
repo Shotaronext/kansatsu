@@ -17,17 +17,22 @@ const src = d.post ?? d.loop;
 <Base lang={lang} title={`${title} | SHOTARONEXT`} description={excerpt(post.tr.body, lang)} ogImage={still ? `/og/${post.id}.jpg` : undefined} ogType="article" alternates={alternates}>
   <main class="col post">
     {still && <div class="hero-wrap">
-      {d.kind === 'video' && src ? (
+      {d.kind === 'video' && src ? (d.subs ? (
+        <video class="hero-v" id="p-film" controls playsinline preload="metadata" poster={still}>
+          <source src={`/img/${src}_av1.mp4`} type={AV1} />
+          <source src={`/img/${src}_hevc.mp4`} type={HEVC} />
+          <track kind="subtitles" src={`/subs/${d.subs}_${lang}.vtt`} srclang={lang} label={lang.toUpperCase()} default />
+        </video>
+      ) : (
         <video class="hero-v" id="p-video" muted loop autoplay playsinline poster={still}>
           <source src={`/img/${src}_av1.mp4`} type={AV1} />
           <source src={`/img/${src}_hevc.mp4`} type={HEVC} />
-          {d.subs && <track kind="subtitles" src={`/subs/${d.subs}_${lang}.vtt`} srclang={lang} label={lang.toUpperCase()} default />}
         </video>
-      ) : (
+      )) : (
         <img class="hero" src={still} alt={d.title} />
       )}
-      {d.kind === 'video' && d.len && <span class="vtag">{UI.film[lang]} {d.len}</span>}
-      {d.post && <button type="button" class="snd" id="p-sound" aria-pressed="false" data-on={UI.son[lang]} data-off={UI.soff[lang]}>{UI.son[lang]}</button>}
+      {d.kind === 'video' && d.len && !d.subs && <span class="vtag">{UI.film[lang]} {d.len}</span>}
+      {d.post && !d.subs && <button type="button" class="snd" id="p-sound" aria-pressed="false" data-on={UI.son[lang]} data-off={UI.soff[lang]}>{UI.son[lang]}</button>}
     </div>}
     <p class="stamp"><time datetime={d.date?.replace(' ', 'T')}>{displayDate(d.date)}</time></p>
     <h1>{title}</h1>
