@@ -14,6 +14,7 @@ const posts = defineCollection({
     title: z.string(),
     route: z.string().optional(), // 移動シリーズの行き先（例 "Nice → Cannes"）
     date: z.string().optional(), // "2026-10-27 16:20"
+    posted: z.string().optional(), // 載せた日（一覧の並び順に使う。無ければ date）
     place: z.string().optional(),
     kind: z.enum(['video', 'photos']).optional(),
     loop: z.string().optional(), // 10秒ループの名前（{loop}_av1.mp4 / _hevc.mp4）

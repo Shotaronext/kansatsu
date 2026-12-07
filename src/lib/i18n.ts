@@ -40,7 +40,8 @@ export async function getPosts(lang: Lang): Promise<Post[]> {
       const id = ja.id.split('/')[0];
       return { id, ja, tr: byId.get(`${id}/${lang}`) ?? ja };
     })
-    .sort((a, b) => (b.ja.data.date ?? '').localeCompare(a.ja.data.date ?? ''));
+    // 載せた日（posted）があればそれで、無ければ撮った日（date）で並べる
+    .sort((a, b) => (b.ja.data.posted ?? b.ja.data.date ?? '').localeCompare(a.ja.data.posted ?? a.ja.data.date ?? ''));
 }
 
 // 投稿ページの見出し。日本語以外では、ルートのある回は「車窓 — Nice → Cannes」

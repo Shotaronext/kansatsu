@@ -1,6 +1,7 @@
 ---
 title: "糸"
 date: "2026-08-11 12:00"
+posted: "2026-12-07 15:10"
 place: "Valldemossa, Mallorca"
 kind: video
 post: "zach_post"
