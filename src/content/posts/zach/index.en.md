@@ -1,5 +1,5 @@
 ---
-title: "ZACH"
+title: "Thread"
 ---
 
 August 11, 2026. The day before the total solar eclipse in Mallorca.
