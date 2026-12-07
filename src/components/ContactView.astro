@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGS, UI, indexUrl, prefix, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  title: { ja: 'お問い合わせ', en: 'Contact', es: 'Contacto', fr: 'Contact' },
+  lead: {
+    ja: 'ご感想、お仕事のご相談など、お気軽にどうぞ。',
+    en: 'Thoughts, questions or work enquiries are all welcome.',
+    es: 'Comentarios, preguntas o propuestas de trabajo: escríbeme cuando quieras.',
+    fr: 'Impressions, questions ou propositions de travail : écrivez-moi librement.',
+  },
+  name: { ja: 'お名前', en: 'Name', es: 'Nombre', fr: 'Nom' },
+  email: { ja: 'メールアドレス', en: 'Email', es: 'Correo electrónico', fr: 'E-mail' },
+  message: { ja: 'メッセージ', en: 'Message', es: 'Mensaje', fr: 'Message' },
+  send: { ja: '送信する', en: 'Send', es: 'Enviar', fr: 'Envoyer' },
+  thanks: {
+    ja: 'ありがとうございます。メッセージを受け取りました。',
+    en: 'Thank you. Your message has been sent.',
+    es: 'Gracias. Tu mensaje se ha enviado.',
+    fr: 'Merci. Votre message a bien été envoyé.',
+  },
+} satisfies Record<string, Record<Lang, string>>;
+const url = (l: Lang) => `${prefix(l)}contact/`;
+const alternates = Object.fromEntries(LANGS.map((l) => [l, url(l)])) as Record<Lang, string>;
+const sent = `${url(lang)}?sent=1`;
+---
+<Base lang={lang} title={`${T.title[lang]} | SHOTARONEXT`} description={T.lead[lang]} alternates={alternates}>
+  <main class="col post contact">
+    <h1>{T.title[lang]}</h1>
+    <p class="lead" id="c-lead">{T.lead[lang]}</p>
+    <p class="lead" id="c-thanks" hidden>{T.thanks[lang]}</p>
+    <!-- Netlify Forms：送信はメールで届く（届け先は Netlify の管理画面で設定） -->
+    <form name="contact" method="POST" action={sent} data-netlify="true" netlify-honeypot="hp" id="c-form">
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="lang" value={lang} />
+      <p class="hp" aria-hidden="true"><label>Leave empty <input name="hp" tabindex="-1" autocomplete="off" /></label></p>
+      <label class="f"><span>{T.name[lang]}</span><input name="name" type="text" autocomplete="name" required /></label>
+      <label class="f"><span>{T.email[lang]}</span><input name="email" type="email" autocomplete="email" required /></label>
+      <label class="f"><span>{T.message[lang]}</span><textarea name="message" rows="7" required></textarea></label>
+      <button type="submit" class="send">{T.send[lang]}</button>
+    </form>
+    <a class="back" href={indexUrl(lang)}>{UI.back[lang]}</a>
+  </main>
+  <script is:inline>
+  (function(){
+    if (!/[?&]sent=1/.test(location.search)) return;
+    document.getElementById('c-form').hidden = true;
+    document.getElementById('c-lead').hidden = true;
+    document.getElementById('c-thanks').hidden = false;
+  })();
+  </script>
+</Base>
