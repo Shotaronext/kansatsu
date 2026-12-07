@@ -86,7 +86,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero,.hero-v{display:block;width:100%;max-width:100%;aspect-ratio:2.35/1;object-fit:cover;background:#eee}
 .hero-wrap{position:relative}
 .hero-v::cue{color:#fff;background:transparent;font-family:"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-weight:500;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.7)}
-.hero-v::-webkit-media-text-track-container{transform:translateY(-14%)}
 .snd{position:absolute;left:12px;bottom:10px;font:inherit;font-size:11px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 11px;cursor:pointer}
 .snd[aria-pressed="true"]{background:rgba(255,255,255,.88);color:#111}
 .vtag{position:absolute;right:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.35);padding:3px 7px;border-radius:3px}
